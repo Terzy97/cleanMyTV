@@ -374,6 +374,22 @@ TV_HOST=192.168.1.50 tools/restore.sh examples/<your tv>/debloat.txt com.google.
 **Pour aller plus loin :** [docs/restore.md](docs/restore.md) explique ce que contient l'enregistrement, quand
 l'argument du launcher d'origine compte, et ce qui se passe sans enregistrement.
 
+## Mettre Stremio et l'épingler au dock
+
+Après le ménage, `tools/stremio.sh` installe l'application Stremio Android TV adaptée à l'ABI du téléviseur,
+ouvre les liens d'installation des add-ons directement dans l'application, et place Stremio en tête du dock
+du nouveau lanceur, sans recompiler :
+
+```bash
+TV_HOST=192.168.1.50 tools/stremio.sh install          # bon APK selon l'ABI, via pm install
+TV_HOST=192.168.1.50 tools/stremio.sh addons --list    # les add-ons du guide, nom par nom
+TV_HOST=192.168.1.50 tools/stremio.sh dock             # épinglé sur le dock (annulé par theme.sh --reset)
+```
+
+Torrentio + Real-Debrid se configure depuis un navigateur (torrentio.strem.fun) et le lien généré s'ouvre sur
+la télé avec `tools/stremio.sh addons <cette url>`. La transcription du guide r/Stremio_France dont ces étapes
+découlent, avec le tableau base officielle / communauté et le dépannage, est dans [docs/STREMIO.md](docs/STREMIO.md).
+
 ## Après une mise à jour du firmware
 
 Une mise à jour s'installe par-dessus le système nettoyé : les paquets de la liste reviennent, l'accueil repasse

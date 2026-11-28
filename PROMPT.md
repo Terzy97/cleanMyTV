@@ -206,6 +206,22 @@ Launcher
   bar, the ends of the top bar don't fall through to tiles. Remember the last focused tile.
 - Keep it light: the TV has about 1 GB of RAM. No blur, no video, no network polling.
 
+Optional: Stremio
+- After the launcher is up, ask me whether I also watch through Stremio. If yes, `tools/stremio.sh`
+  does the appliance side: `status` tells you what is already there; `install` downloads the Android
+  TV APK for the TV's ABI (reads `ro.product.cpu.abi`, then the official downloads page) and installs
+  it with `pm install -r`, which does not hang the way `adb install` can on Android 14; `addons`
+  opens the community guide's add-on install links on the TV (`addons --list` prints them: torrentio,
+  cinemeta, opensubtitles, trakt, watchhub - any full manifest URL works too); `dock` pins Stremio
+  first in the launcher's dock through a pushed theme, with `tools/theme.sh --reset` as the undo.
+- Account things are mine, not yours: creating the Stremio account and typing it on the TV, and the
+  per-app settings (subtitle language, external player). For Torrentio + Real-Debrid, have me build
+  the configured manifest link on torrentio.strem.fun from a browser and hand you that URL; open it
+  with `tools/stremio.sh addons <that url>`. The recommendation list these steps encode is
+  docs/STREMIO.md (based on the r/Stremio_France guide).
+- Verify like everything else: `tools/tv.py --screenshot` of the dock after `dock`, and
+  `dumpsys package com.stremio.one` after `install`.
+
 Verify
 - After each change, inject remote key presses over ADB, take a screenshot from the TV and look at it:
   `tools/tv.py --screenshot shots/01-after.png DPAD_RIGHT` presses the key, then captures on the TV and
